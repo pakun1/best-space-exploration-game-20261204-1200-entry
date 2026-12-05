@@ -5,6 +5,7 @@
 import { SCAN, SHIP, STATION, SURVEY } from './config.js';
 import { nearestUnsurveyedSite, stepWorld, surveyRange } from './world.js';
 import { shipSpeed } from './ship.js';
+import { logDiscovery } from './discoverylog.js';
 
 const STEP = 1 / 60;
 const CRUISE = 240;
@@ -26,7 +27,7 @@ function steerToward(world, tx, ty, maxSpeed = CRUISE, gain = 0.9) {
   return { ax, ay };
 }
 
-function nearestSite(world, ship, site) {
+function distanceTo(world, ship, site) {
   return Math.hypot(site.x - ship.x, site.y - ship.y);
 }
 
@@ -58,7 +59,7 @@ export function pilotInput(world, simSeconds, scanEvery) {
   }
   if (!target) return input;
 
-  const dist = nearestSite(world, ship, target);
+  const dist = distanceTo(world, ship, target);
   // Docking needs a slow approach: come in gently or the ship blows past
   // the dock ring still carrying speed.
   const steer = targetKind === 'station'
@@ -128,12 +129,7 @@ export function stageShot(name, world) {
       world.ore += site.survey.ore;
       world.data += site.survey.data;
       world.credits += site.survey.credits;
-      world.log.entries.push({
-        time: '—',
-        site: site.name,
-        text: site.find,
-        reward: site.survey,
-      });
+      logDiscovery(world.log, world.clock, site, site.survey);
     }
     world.ship.fuel = 62;
     world.ship.hull = 88;

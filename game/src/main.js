@@ -1,7 +1,7 @@
 // VELA DRIFT — boot, game loop, screens and HUD.
 // One clear job: run the game in the browser and keep the interface honest.
 import { VIEW_HEIGHT, VIEW_WIDTH } from './config.js';
-import { createWorld, stepWorld, worldScore, surveyRange, EVENT_COMPLETE, EVENT_DOCKED, EVENT_HIT, EVENT_OVER, EVENT_REVEALED, EVENT_SCANNED, EVENT_SURVEYED } from './world.js';
+import { createWorld, stepWorld, worldScore, EVENT_COMPLETE, EVENT_DOCKED, EVENT_HIT, EVENT_OVER, EVENT_REVEALED, EVENT_SCANNED, EVENT_SURVEYED } from './world.js';
 import { cameraFor, drawMinimap, drawScene } from './render.js';
 import { attachInput, readThrust, takeClick, takeDock, takeScan, createInput } from './input.js';
 import { createSound, playDock, playHit, playReveal, playScan, playSurvey, toggleMute, unlockSound } from './sound.js';
